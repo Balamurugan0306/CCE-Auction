@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CCE Auction Lab | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assests/logos/CCE.png">
+
+</head>
+<body>
+
+
+<div class="home-container page-animate">
+
+
+  <div class="home-title-wrapper">
+  <img
+    src="assests/logos/CCE.png"
+    alt="CCE Crown Logo"
+    class="home-logo"
+  />
+  <h1 class="home-title"> CCE Auction Lab</h1>
+</div>
+
+
+  <nav class="home-nav">
+    <a href="auction.html">Start Auction</a>
+    <a href="pool.html">Upcoming Players</a>
+    <a href="teams.html">Teams</a>
+  </nav>
+
+  <h2 class="section-title">Teams Overview</h2>
+  <div id="teamsOverview" class="teams-grid"></div>
+
+  <div class="home-actions">
+    <button class="danger" onclick="resetAuction()">Reset Auction</button>
+    <button class="success" onclick="generateResults()">
+      Generate Result
+    </button>
+  </div>
+
+</div>
+
+
+<script>
+function generateResults(){
+  localStorage.setItem("resultsRevealed", true);
+  alert("Results Generated! Points are now visible.");
+  location.reload();
+}
+</script>
+
+
+<script src="js/data.js"></script>
+<script src="js/teams.js"></script>
+<script>
+renderTeamsOverview();
+
+function resetAuction(){
+  localStorage.clear();
+  location.reload();
+}
+</script>
+
+</body>
+</html>

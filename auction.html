@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IPL Auction Room</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assests/logos/CCE.png">
+</head>
+<body>
+  <div class="page-animate">
+  <a href="index.html" class="back-btn">⬅ Back</a>
+
+
+<h2 id="playerName"></h2>
+<p id="playerInfo"></p>
+
+<h3>⏱ Time Left: <span id="timer">15</span>s</h3>
+
+<h2>₹ <span id="currentBid">0.00</span> Cr</h2>
+<p>Increment: ₹ <span id="incrementValue">0.00</span> Cr</p>
+
+<h3>Team Bidding</h3>
+<div id="teamButtons"></div>
+<h3>📜 Auction History</h3>
+<div id="history" style="max-height:200px;overflow-y:auto;"></div>
+
+
+<hr>
+
+<div class="hike-section">
+  <h3>⬆️ Hike Bid</h3>
+
+  <div class="hike-controls">
+   <select id="hikeTeam" onchange="validateHikeAmount()">
+  <input
+    type="number"
+    id="hikeAmount"
+    oninput="validateHikeAmount()"
+    placeholder="Enter amount (Cr)"
+  />
+
+
+
+    <button class="hike-btn" onclick="hikeBid()">HIKE</button>
+  </div>
+</div>
+
+
+<hr>
+
+<button class="success" onclick="sellPlayer()">SELL</button>
+<button class="danger" onclick="markUnsold()">UNSOLD</button>
+
+
+<p id="pointsReveal"></p>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/teams.js"></script>
+<script src="js/auction.js"></script>
+
+</body>
+</html>

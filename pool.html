@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upcoming Players</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assests/logos/CCE.png">
+
+</head>
+<body>
+  <a href="index.html" class="back-btn">⬅ Back</a>
+
+
+<div class="pool-container page-animate">
+
+
+  <h2 class="pool-title">Upcoming Player Pool</h2>
+
+  <div class="pool-filters">
+    <input id="search" placeholder="Search player">
+    <select id="roleFilter">
+      <option value="">All Roles</option>
+      <option>Batsman</option>
+      <option>Bowler</option>
+      <option>Allrounder</option>
+      <option>WK</option>
+    </select>
+  </div>
+
+  <div id="pool" class="pool-grid"></div>
+
+</div>
+
+
+<script src="js/data.js"></script>
+<script>
+const pool = document.getElementById("pool");
+
+function renderPool() {
+  const q = search.value.toLowerCase().trim();
+  const role = roleFilter.value;
+
+  pool.innerHTML = "";
+
+  const upcomingPlayers = players
+    .filter(p => p.status === "upcoming")
+    .filter(p => p.name.toLowerCase().includes(q))
+    .filter(p => !role || p.role === role);
+
+  if (upcomingPlayers.length === 0) {
+    pool.innerHTML = `
+      <div class="card" style="grid-column:1/-1;text-align:center;">
+        No players found
+      </div>`;
+    return;
+  }
+
+  upcomingPlayers.forEach(p => {
+    pool.innerHTML += `
+      <div class="card">
+        <b>${p.name}</b>
+
+        <div class="meta">
+          ${p.role} • ${p.country}
+        </div>
+
+        <div class="price">
+          Base ₹${p.basePrice.toFixed(2)} Cr
+        </div>
+      </div>
+    `;
+  });
+}
+
+
+search.oninput = renderPool;
+roleFilter.onchange = renderPool;
+renderPool();
+</script>
+
+</body>
+</html>

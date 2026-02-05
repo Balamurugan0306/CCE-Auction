@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teams</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assests/logos/CCE.png">
+
+</head>
+<body>
+  <a href="index.html" class="back-btn">⬅ Back</a>
+
+
+<div class="teams-container page-animate">
+
+
+  <h2 class="teams-title">Teams Dashboard</h2>
+
+  <div id="teamsPage" class="teams-grid"></div>
+
+  <div class="teams-actions">
+    <button class="success" onclick="generateResults()">
+      Generate Result
+    </button>
+  </div>
+
+  <hr>
+
+  <h2 class="section-title">Sold Players</h2>
+  <div id="sold" class="players-grid"></div>
+
+  <h2 class="section-title">Unsold Players</h2>
+  <div id="unsold" class="players-grid"></div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/teams.js"></script>
+
+<script>
+renderTeamsPage();
+
+const sold = document.getElementById("sold");
+const unsold = document.getElementById("unsold");
+
+players.filter(p => p.status === "sold").forEach(p => {
+  sold.innerHTML += `
+    <div class="card">
+      ${p.name} → ${p.soldToTeam} (₹${p.soldPrice} Cr)
+      ${resultsRevealed ? ` | Points: ${p.points}` : ``}
+    </div>`;
+});
+
+players.filter(p => p.status === "unsold").forEach(p => {
+  unsold.innerHTML += `<div class="card">${p.name}</div>`;
+});
+
+function generateResults(){
+  localStorage.setItem("resultsRevealed", true);
+  alert("Results Generated! Points are now visible.");
+  location.reload();
+}
+</script>
+
+</body>
+</html>
